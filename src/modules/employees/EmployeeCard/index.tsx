@@ -25,7 +25,7 @@ const EmployeeCard: React.FC<EmployeeCardProps> = ({ employee, onDeleted, onEmai
   return (
     <div className="border p-4 rounded-lg shadow-md max-h-fit relative">
       <h2 className="text-lg font-semibold">{`${employee.firstName ?? ''} ${employee.lastName ?? ''}`}</h2>
-      <p>{employee.email}</p>
+      <p className="break-all mr-4">{employee.email}</p>
       {!employee.hasAccount && (
         <div className="mt-2 flex items-center gap-2">
           <span className="text-yellow-500">El usuario no tiene cuenta.</span>
