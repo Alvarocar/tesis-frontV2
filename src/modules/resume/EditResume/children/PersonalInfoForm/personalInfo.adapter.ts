@@ -1,4 +1,9 @@
 import { formatDate } from '@app/util/date/dateParser.util';
+import { ESex } from '@app/enums/sex.enum';
+import { EGender } from '@app/enums/gender.enum';
+import { ESexualOrientation } from '@app/enums/sexual-orientation.enum';
+import { EEthnicGroup } from '@app/enums/ethnic-group.enum';
+import { normalizeDemographic } from '@app/constants/demographics.constant';
 import type { PersonalInfoFormData } from './usePersonalInfoFormData';
 
 export type UpdateApplicantPayload = {
@@ -14,10 +19,10 @@ export type UpdateApplicantPayload = {
   countryOfResidenceId?: number | null;
   departmentOfResidenceId?: number | null;
   cityOfResidenceId?: number | null;
-  sex?: string | null;
-  genre?: string | null;
-  sexualOrientation?: string | null;
-  ethnicGroup?: string | null;
+  sex?: ESex | null;
+  genre?: EGender | null;
+  sexualOrientation?: ESexualOrientation | null;
+  ethnicGroup?: EEthnicGroup | null;
   salaryAspiration?: number | null;
 };
 
@@ -36,9 +41,17 @@ export const toApplicantPersonalInfoPayload = (
   countryOfResidenceId: data.countryOfResidence?.id ?? null,
   departmentOfResidenceId: data.departmentOfResidence?.id ?? null,
   cityOfResidenceId: data.cityOfResidence?.id ?? null,
-  sex: data.sex ?? null,
-  genre: data.genre ?? null,
-  sexualOrientation: data.sexualOrientation ?? null,
-  ethnicGroup: data.ethnicGroup ?? null,
+  // Se normaliza en la frontera: la API valida con `@IsEnum` contra los enums
+  // de `neuro-screen`, así que solo puede recibir el valor canónico.
+  sex: normalizeDemographic('sex', data.sex ?? null),
+  genre: normalizeDemographic('genre', data.genre ?? null),
+  sexualOrientation: normalizeDemographic(
+    'sexualOrientation',
+    data.sexualOrientation ?? null,
+  ),
+  ethnicGroup: normalizeDemographic(
+    'ethnicGroup',
+    data.ethnicGroup ?? null,
+  ),
   salaryAspiration: data.salaryAspiration ?? null,
 });

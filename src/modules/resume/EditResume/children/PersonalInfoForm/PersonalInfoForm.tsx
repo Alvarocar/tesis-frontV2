@@ -22,10 +22,12 @@ import type {
   TDepartmentOption,
   TCityOption,
 } from "@app/@types/geo";
-import { ESex } from "@app/enums/sex.enum";
-import { EGender } from "@app/enums/gender.enum";
-import { ESexualOrientation } from "@app/enums/sexual-orientation.enum";
-import { EEthnicGroup } from "@app/enums/ethnic-group.enum";
+import {
+  ETHNIC_OPTIONS,
+  GENDER_OPTIONS,
+  ORIENTATION_OPTIONS,
+  SEX_OPTIONS,
+} from "@app/constants/demographics.constant";
 import { toApplicantPersonalInfoPayload } from "./personalInfo.adapter";
 import { personalInfoSchema } from "./PersonalInfoForm.validator";
 import {
@@ -43,11 +45,6 @@ import {
 import { Label } from "@app/components/ui/label";
 
 const { InputField } = Form;
-
-const SEX_OPTIONS = Object.values(ESex);
-const GENDER_OPTIONS = Object.values(EGender);
-const ORIENTATION_OPTIONS = Object.values(ESexualOrientation);
-const ETHNIC_OPTIONS = Object.values(EEthnicGroup);
 
 const birthDateRange = DateRange.init()
   .setStartDateRelative({ year: -75, month: 0, day: 0 })
@@ -440,8 +437,8 @@ const PersonalInfoForm = () => {
                   </SelectTrigger>
                   <SelectContent>
                     {SEX_OPTIONS.map((option) => (
-                      <SelectItem key={option} value={option}>
-                        {option}
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -472,8 +469,8 @@ const PersonalInfoForm = () => {
                 </SelectTrigger>
                 <SelectContent>
                   {GENDER_OPTIONS.map((option) => (
-                    <SelectItem key={option} value={option}>
-                      {option}
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -498,8 +495,8 @@ const PersonalInfoForm = () => {
                 </SelectTrigger>
                 <SelectContent>
                   {ORIENTATION_OPTIONS.map((option) => (
-                    <SelectItem key={option} value={option}>
-                      {option}
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -524,8 +521,8 @@ const PersonalInfoForm = () => {
                 </SelectTrigger>
                 <SelectContent>
                   {ETHNIC_OPTIONS.map((option) => (
-                    <SelectItem key={option} value={option}>
-                      {option}
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
                     </SelectItem>
                   ))}
                 </SelectContent>

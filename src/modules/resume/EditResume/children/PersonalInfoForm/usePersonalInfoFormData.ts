@@ -4,6 +4,7 @@ import { ESex } from '@app/enums/sex.enum';
 import { EGender } from '@app/enums/gender.enum';
 import { ESexualOrientation } from '@app/enums/sexual-orientation.enum';
 import { EEthnicGroup } from '@app/enums/ethnic-group.enum';
+import { normalizeDemographic } from '@app/constants/demographics.constant';
 
 export type PersonalInfoFormData = {
   firstName: string;
@@ -38,9 +39,18 @@ export const toPersonalInfoDefaults = (data: ICandidate | undefined): PersonalIn
   countryOfResidence: data?.countryOfResidence ?? null,
   departmentOfResidence: data?.departmentOfResidence ?? null,
   cityOfResidence: data?.cityOfResidence ?? null,
-  sex: data?.sex ?? null,
-  genre: data?.genre ?? null,
-  sexualOrientation: data?.sexualOrientation ?? null,
-  ethnicGroup: data?.ethnicGroup ?? null,
+  // Los valores que llegan de la API se normalizan al canónico: así una fila
+  // guardada antes de la normalización (uppercase) sigue apareciendo
+  // seleccionada en el select en vez de quedar en blanco.
+  sex: normalizeDemographic('sex', data?.sex ?? null),
+  genre: normalizeDemographic('genre', data?.genre ?? null),
+  sexualOrientation: normalizeDemographic(
+    'sexualOrientation',
+    data?.sexualOrientation ?? null,
+  ),
+  ethnicGroup: normalizeDemographic(
+    'ethnicGroup',
+    data?.ethnicGroup ?? null,
+  ),
   salaryAspiration: data?.salaryAspiration ?? null,
 });

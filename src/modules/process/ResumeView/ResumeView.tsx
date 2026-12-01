@@ -14,6 +14,7 @@ import {
 import { TResume } from "@app/@types/resume";
 import { IApplicationApplicant } from "@app/@types/application";
 import { LanguageNameFactory } from "@app/constants/resume.constant";
+import { demographicLabel } from "@app/constants/demographics.constant";
 
 type Props = {
   resume: TResume;
@@ -45,7 +46,6 @@ const joinLocation = (...parts: (string | null | undefined)[]) =>
 /** Enum → texto legible: `PREFIERO_NO_DECIRLO` → `Prefiero no decirlo`. */
 const humanizeEnum = (value: string | null | undefined) =>
   value ? value.replace(/_/g, " ").toLowerCase() : "";
-
 /** Rango de fechas legible, o `null` si no hay nada que mostrar. */
 const dateRange = (
   start: string | null | undefined,
@@ -187,13 +187,16 @@ export const ResumeView: React.FC<Props> = ({
   const personal = [
     { label: "Identificación", value: applicant.identification },
     { label: "Fecha de nacimiento", value: applicant.birthDate },
-    { label: "Sexo", value: humanizeEnum(applicant.sex) },
-    { label: "Género", value: humanizeEnum(applicant.genre) },
+    { label: "Sexo", value: demographicLabel("sex", applicant.sex) },
+    { label: "Género", value: demographicLabel("genre", applicant.genre) },
     {
       label: "Orientación sexual",
-      value: humanizeEnum(applicant.sexualOrientation),
+      value: demographicLabel("sexualOrientation", applicant.sexualOrientation),
     },
-    { label: "Grupo étnico", value: humanizeEnum(applicant.ethnicGroup) },
+    {
+      label: "Grupo étnico",
+      value: demographicLabel("ethnicGroup", applicant.ethnicGroup),
+    },
     { label: "Lugar de nacimiento", value: birthPlace },
     { label: "Lugar de residencia", value: residence },
     {
